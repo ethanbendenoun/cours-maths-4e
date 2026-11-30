@@ -8,8 +8,8 @@ function figurePythagore(board) {
   var A = board.create("point", [0, 0], { name: "A", fixed: true, color: "#1d2433", size: 3, label: { fontSize: 18 } });
   var axeX = board.create("line", [[0, 0], [1, 0]], { visible: false });
   var axeY = board.create("line", [[0, 0], [0, 1]], { visible: false });
-  var B = board.create("glider", [4, 0, axeX], { name: "B", color: "#2f5bd3", size: 6, label: { fontSize: 18 } });
-  var C = board.create("glider", [0, 3, axeY], { name: "C", color: "#2f5bd3", size: 6, label: { fontSize: 18 } });
+  var B = board.create("glider", [4, 0, axeX], { name: "B", color: "#c2410c", size: 6, label: { fontSize: 18 } });
+  var C = board.create("glider", [0, 3, axeY], { name: "C", color: "#c2410c", size: 6, label: { fontSize: 18 } });
   // Empêche B et C de passer de l'autre côté de A
   B.on("drag", function () { if (B.X() < 0.5) B.moveTo([0.5, 0]); if (B.X() > 5) B.moveTo([5, 0]); });
   C.on("drag", function () { if (C.Y() < 0.5) C.moveTo([0, 0.5]); if (C.Y() > 5) C.moveTo([0, 5]); });
@@ -23,7 +23,7 @@ function figurePythagore(board) {
     board.create("polygon", [p1, p2, p3, p4], { fillColor: couleur, fillOpacity: 0.25, borders: { strokeColor: couleur, strokeWidth: 1.5 }, vertices: invisible });
   }
   // Carré sur [AB] (en bas), sur [AC] (à gauche), sur [BC] (à l'extérieur)
-  carre(A, B, board.create("point", [b, function () { return -b(); }], invisible), board.create("point", [0, function () { return -b(); }], invisible), "#2f5bd3");
+  carre(A, B, board.create("point", [b, function () { return -b(); }], invisible), board.create("point", [0, function () { return -b(); }], invisible), "#c2410c");
   carre(A, C, board.create("point", [function () { return -c(); }, c], invisible), board.create("point", [function () { return -c(); }, 0], invisible), "#1f7a4d");
   carre(B, C, board.create("point", [function () { return c(); }, function () { return c() + b(); }], invisible),
               board.create("point", [function () { return b() + c(); }, function () { return b(); }], invisible), "#b5470b");
