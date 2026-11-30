@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cours de maths 4e</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="outils/katex/katex.min.css">
+<link rel="stylesheet" href="outils/jsxgraph/jsxgraph.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header class="haut"><div class="conteneur">
+  <a class="marque" href="#" id="retour" hidden>← Leçons</a>
+  <span class="marque" id="nom-site">Cours de maths · 4e</span>
+  <span class="titre-lecon" id="titre-lecon"></span>
+  <button id="btn-projection" onclick="SiteCours.projection()" title="Raccourci : touche P">Mode projection</button>
+</div></header>
+<main class="conteneur">
+  <div id="vue-accueil">
+    <h1>Les leçons</h1>
+    <p class="sous-titre">Choisis une leçon. Dans une leçon : touches 1 à 4 pour changer de partie, et P pour le mode projection.</p>
+    <div id="liste"></div>
+  </div>
+  <div id="contenu" hidden></div>
+</main>
+<script src="outils/katex/katex.min.js"></script>
+<script src="outils/katex/auto-render.min.js"></script>
+<script src="outils/jsxgraph/jsxgraphcore.js"></script>
+<script src="lecons/liste.js"></script>
+<script src="site/app.js"></script>
+<script>SiteCours.demarrer();</script>
+</body>
+</html>

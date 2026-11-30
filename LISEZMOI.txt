@@ -1,0 +1,19 @@
+SITE DE COURS DE MATHS (4e)
+===========================
+
+Pour ouvrir le site : double-clique sur "index.html".
+Il s'ouvre dans ton navigateur et marche sans internet.
+
+Pendant le cours :
+  - touches 1, 2, 3, 4 : Cours, Quiz, Exercices, Type brevet
+  - touche P : mode projection (plein écran, gros caractères)
+  - Échap : sortir du plein écran
+
+Organisation des fichiers :
+  index.html        le site : accueil et leçons (index.html#pythagore ouvre une leçon)
+  lecons/liste.js   la liste des leçons de l'accueil
+  lecons/*.js       une leçon par fichier (ex. pythagore.js)
+  site/             l'apparence et le moteur du site (pas besoin d'y toucher)
+  outils/           formules (KaTeX) et figures (JSXGraph), copiés pour marcher hors ligne
+
+Pour ajouter une leçon : on le fait ensemble avec Claude.
