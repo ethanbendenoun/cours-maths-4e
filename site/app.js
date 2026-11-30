@@ -196,6 +196,11 @@
     // Raccourcis clavier : 1 à 4 pour les onglets
     document.addEventListener("keydown", function (ev) {
       if (ev.target.tagName === "INPUT" || !ouvrirCourant) return;
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+        var sec = document.querySelector("#contenu .section.active");
+        if (sec && sec._defiler) { sec._defiler(ev.key === "ArrowRight" ? 1 : -1); ev.preventDefault(); }
+        return;
+      }
       var i = ["1", "2", "3", "4"].indexOf(ev.key);
       if (i >= 0 && partiesCourantes[i]) ouvrirCourant(partiesCourantes[i].cle);
     });
@@ -282,12 +287,18 @@
   }
 
   // ---------- Exercices ----------
+  // Les exercices s'affichent un par un, en grand ; on passe de l'un à l'autre
+  // avec les flèches (boutons ou touches ← →) ou en cliquant sur leur nom.
   function sectionExercices(sec, exos) {
-    if (!exos.length) sec.appendChild(el("p", { class: "vide" }, "Pas encore d'exercices."));
+    if (!exos.length) { sec.appendChild(el("p", { class: "vide" }, "Pas encore d'exercices.")); return; }
+    var bandeau = el("div", { class: "bandeau-exos" });
+    var scene = el("div", { class: "scene-exos" });
+    var cartes = [], puces = [], actuel = 0;
     exos.forEach(function (x, i) {
-      var d = el("div", { class: "exercice" });
-      d.appendChild(el("h3", null, "Exercice " + (i + 1) + (x.titre ? " : " + x.titre : "") + (x.points ? ' <span class="points">(' + x.points + ")</span>" : "")));
-      d.appendChild(el("div", null, x.enonce));
+      var d = el("div", { class: "exercice grand" });
+      d.appendChild(el("div", { class: "surtitre" }, "Exercice " + (i + 1) + " sur " + exos.length + (x.points ? " · " + x.points : "")));
+      d.appendChild(el("h3", null, x.titre || ("Exercice " + (i + 1))));
+      d.appendChild(el("div", { class: "enonce" }, x.enonce));
       ajouterFigures(d, x.figure);
       var actions = el("div", { class: "actions" });
       d.appendChild(actions);
@@ -298,8 +309,30 @@
         d.appendChild(rep);
         actions.appendChild(el("button", { onclick: function () { rep.classList.toggle("visible"); dessinerFigures(rep); } }, "Afficher " + p[1].toLowerCase()));
       });
-      sec.appendChild(d);
+      d.hidden = true;
+      cartes.push(d); scene.appendChild(d);
+      var puce = el("button", { class: "puce", onclick: function () { aller(i); } }, (i + 1) + ". " + (x.titre || "Exercice"));
+      puces.push(puce); bandeau.appendChild(puce);
     });
+    var prec = el("button", { class: "fleche", "aria-label": "Exercice précédent", onclick: function () { aller(actuel - 1); } }, "←");
+    var suiv = el("button", { class: "fleche", "aria-label": "Exercice suivant", onclick: function () { aller(actuel + 1); } }, "→");
+    var cadre = el("div", { class: "carrousel" });
+    cadre.appendChild(prec); cadre.appendChild(scene); cadre.appendChild(suiv);
+    sec.appendChild(bandeau); sec.appendChild(cadre);
+    function aller(n) {
+      if (n < 0 || n >= cartes.length) return;
+      actuel = n;
+      cartes.forEach(function (c, k) { c.hidden = k !== n; });
+      puces.forEach(function (b, k) { b.classList.toggle("actif", k === n); });
+      prec.disabled = n === 0; suiv.disabled = n === cartes.length - 1;
+      dessinerFigures(cartes[n]);
+      if (puces[n].scrollIntoView) puces[n].scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    sec._defiler = function (sens) { aller(actuel + sens); };
+    // Quand on revient sur l'onglet, la figure de l'exercice affiché est dessinée
+    new MutationObserver(function () { if (sec.classList.contains("active")) dessinerFigures(cartes[actuel]); })
+      .observe(sec, { attributes: true, attributeFilter: ["class"] });
+    aller(0);
   }
 
   // ---------- Quiz ----------

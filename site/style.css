@@ -149,3 +149,20 @@ html.projection .masque-projection { display: none; }
 .exercice h3 .points { font-weight: 400; color: var(--doux); font-size: .85rem; }
 .exercice ol.questions { margin: 8px 0 0 1.2em; padding: 0; }
 .exercice ol.questions li { margin: 4px 0; }
+
+/* ===== Exercices un par un ===== */
+.bandeau-exos { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 8px; }
+.bandeau-exos .puce { white-space: nowrap; border-radius: 999px; padding: 6px 14px; }
+.bandeau-exos .puce.actif { background: var(--accent); color: #fff; border-color: var(--accent); }
+.carrousel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.carrousel .fleche { position: sticky; top: 45vh; font-size: 1.4rem; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; }
+.carrousel .fleche:disabled { opacity: .3; cursor: default; }
+.exercice.grand { margin: 0; padding: 22px 26px; font-size: 1.12rem; }
+.exercice.grand h3 { font-size: 1.5rem; margin: 2px 0 12px; text-wrap: balance; }
+.exercice .surtitre { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); }
+.exercice.grand .figure .jxgbox { min-height: 300px; }
+@media (max-width: 600px) {
+  .carrousel { grid-template-columns: minmax(0, 1fr); }
+  .carrousel .fleche { display: none; }
+  .exercice.grand { padding: 16px; }
+}

@@ -162,7 +162,7 @@ definirLecon({
   // ======================= EXERCICES =======================
   exercices: [
     {
-      titre: "Calculer l'hypoténuse",
+      titre: "L'hypoténuse de KLM",
       enonce: "Le triangle $KLM$ est rectangle en $K$, avec $KL = 9$ cm et $KM = 12$ cm. Calculer $LM$.",
       figure: T({ sommets: { K: [0, 0], L: [0, 9], M: [12, 0] }, angleDroit: "K", cotes: { KL: "9 cm", KM: "12 cm", LM: "?" } }),
       indice: "Repère l'angle droit : l'hypoténuse est le côté en face.",
@@ -170,7 +170,7 @@ definirLecon({
         "$LM^2 = KL^2 + KM^2 = 9^2 + 12^2 = 81 + 144 = 225$<br>$LM = \\sqrt{225} = 15$ cm."
     },
     {
-      titre: "Calculer un côté de l'angle droit",
+      titre: "Le côté caché de PQR",
       enonce: "Le triangle $PQR$ est rectangle en $Q$, avec $PR = 17$ cm et $PQ = 8$ cm. Calculer $QR$.",
       figure: T({ sommets: { Q: [0, 0], P: [0, 8], R: [15, 0] }, angleDroit: "Q", cotes: { PQ: "8 cm", PR: "17 cm", QR: "?" } }),
       indice: "Écris l'égalité de Pythagore avec l'hypoténuse $[PR]$, puis isole $QR^2$.",
@@ -194,7 +194,7 @@ definirLecon({
         "On a $DF^2 \\neq DE^2 + EF^2$, donc $DEF$ n'est pas rectangle."
     },
     {
-      titre: "Tracer, mesurer, calculer",
+      titre: "À la règle puis au calcul",
       enonce: "$ABC$ est un triangle rectangle en $A$ tel que $AB = 5$ cm et $AC = 7$ cm.<br>" +
         "<b>1.</b> Tracer le triangle $ABC$ en vraie grandeur.<br>" +
         "<b>2.</b> Mesurer la longueur $BC$ à la règle.<br>" +
@@ -208,7 +208,7 @@ definirLecon({
         "<b>4.</b> Les deux résultats sont presque les mêmes : la mesure à la règle est moins précise, le calcul donne la valeur exacte $\\sqrt{74}$."
     },
     {
-      titre: "Avec des lettres",
+      titre: "Pythagore en lettres",
       enonce: "Un triangle a des côtés de longueurs $x$, $y$ et $z$, où $z$ est la plus grande longueur.<br>" +
         "<b>1.</b> Quelle condition doit vérifier $z$ pour que le triangle soit rectangle ?<br>" +
         "<b>2.</b> Dans ce cas, où se trouve l'angle droit ?<br>" +
