@@ -79,14 +79,14 @@
             pts[n] = board.create("point", P[i], { name: o.sansNoms ? "" : n, fixed: true, size: 2, color: "#1d2433",
               label: { fontSize: 18, offset: [dx / d * 16 - 6, dy / d * 16 - 2] } });
           });
-          board.create("polygon", noms.map(function (n) { return pts[n]; }), { fillColor: o.couleur || "#ffd166", fillOpacity: 0.3,
+          board.create("polygon", noms.map(function (n) { return pts[n]; }), { fillColor: o.couleur || "#ffb37a", fillOpacity: 0.3,
             borders: { strokeColor: "#1d2433", strokeWidth: 2 }, vertices: { visible: false } });
           if (o.angleDroit) {
             var autres = noms.filter(function (n) { return n !== o.angleDroit; });
             board.create("angle", [pts[autres[0]], pts[o.angleDroit], pts[autres[1]]], { type: "square", radius: m * 0.35, withLabel: false, fillOpacity: 0.25, strokeColor: "#b5470b", fillColor: "#b5470b" });
           }
           if (o.surligne) [].concat(o.surligne).forEach(function (c) {
-            board.create("segment", [pts[c[0]], pts[c[1]]], { strokeColor: "#c0352b", strokeWidth: 6, strokeOpacity: 0.7 });
+            board.create("segment", [pts[c[0]], pts[c[1]]], { strokeColor: "#ff7a1a", strokeWidth: 6, strokeOpacity: 0.7 });
           });
           for (var c in (o.cotes || {})) {
             var a = o.sommets[c[0]], b = o.sommets[c[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
@@ -120,7 +120,7 @@
           pts[n] = board.create("point", P[i], { name: n, fixed: true, size: 2, color: "#1d2433", label: { fontSize: 17, offset: dec } });
         });
         if (o.polygone) board.create("polygon", o.polygone.split("").map(function (n) { return pts[n]; }),
-          { fillColor: "#ffd166", fillOpacity: 0.25, borders: { visible: false }, vertices: { visible: false } });
+          { fillColor: "#ffb37a", fillOpacity: 0.25, borders: { visible: false }, vertices: { visible: false } });
         (o.segments || []).forEach(function (s) { board.create("segment", [pts[s[0]], pts[s[1]]], { strokeColor: "#1d2433", strokeWidth: 2 }); });
         (o.pointilles || []).forEach(function (s) { board.create("segment", [pts[s[0]], pts[s[1]]], { strokeColor: "#5b6478", strokeWidth: 1.5, dash: 2 }); });
         (o.anglesDroits || []).forEach(function (a) {
@@ -150,21 +150,33 @@
     var zone = document.getElementById("liste");
     if (zone.childNodes.length) return;
     var lecons = window.LISTE_LECONS || [];
-    var themes = [];
-    lecons.forEach(function (l) { if (themes.indexOf(l.theme) < 0) themes.push(l.theme); });
-    themes.forEach(function (t) {
-      zone.appendChild(el("h2", null, t));
-      var grille = el("div", { class: "grille" });
-      lecons.filter(function (l) { return l.theme === t; }).forEach(function (l) {
-        var pret = l.pret !== false;
-        var carte = el(pret ? "a" : "div", { class: "carte-lecon" + (pret ? "" : " bientot") });
-        if (pret) carte.href = "#" + l.id;
-        carte.innerHTML = '<div class="theme">' + l.theme + '</div><div class="nom">' + l.titre +
-          '</div><div class="etat">' + (pret ? "Ouvrir la leçon" : "À venir") + "</div>";
-        grille.appendChild(carte);
-      });
-      zone.appendChild(grille);
+    var pretes = lecons.filter(function (l) { return l.pret !== false; });
+    var aVenir = lecons.filter(function (l) { return l.pret === false; });
+    // Les leçons prêtes : de vraies cartes, bien visibles
+    zone.appendChild(el("h2", null, "leçons prêtes"));
+    var grille = el("div", { class: "grille" });
+    pretes.forEach(function (l) {
+      var carte = el("a", { class: "carte-lecon", href: "#" + l.id });
+      carte.innerHTML = '<div class="theme">' + l.theme + '</div><div class="nom">' + l.titre + '</div><div class="etat">Ouvrir la leçon</div>';
+      grille.appendChild(carte);
     });
+    zone.appendChild(grille);
+    // Les leçons à venir : une simple liste discrète, rangée par thème
+    if (aVenir.length) {
+      zone.appendChild(el("h2", null, "à venir"));
+      var liste = el("div", { class: "liste-a-venir" });
+      var themes = [];
+      aVenir.forEach(function (l) { if (themes.indexOf(l.theme) < 0) themes.push(l.theme); });
+      themes.forEach(function (t) {
+        var ligne = el("div", { class: "ligne-a-venir" });
+        ligne.appendChild(el("span", { class: "theme" }, t));
+        var noms = el("span", { class: "noms" });
+        aVenir.filter(function (l) { return l.theme === t; }).forEach(function (l) { noms.appendChild(el("span", { class: "nom" }, l.titre.replace(/^(Le |La |Les |L')/, ""))); });
+        ligne.appendChild(noms);
+        liste.appendChild(ligne);
+      });
+      zone.appendChild(liste);
+    }
   }
 
   function route() {
@@ -175,6 +187,8 @@
     if (!info || info.pret === false) {
       vueAccueil.hidden = false; contenu.hidden = true; ouvrirCourant = null;
       document.getElementById("titre-lecon").textContent = "";
+      var etat0 = document.getElementById("barre-etat");
+      if (etat0) etat0.innerHTML = "<span>● accueil</span><span>" + (window.LISTE_LECONS || []).filter(function (l) { return l.pret !== false; }).length + " leçon(s) prête(s)</span><span class=\"droite\">P projection</span>";
       document.getElementById("retour").hidden = true;
       document.title = "Cours de maths 4e";
       accueil();
@@ -215,17 +229,19 @@
   function afficherLecon(L) {
     document.title = L.titre + " · Cours de maths";
     document.getElementById("titre-lecon").textContent = L.titre;
+    var etat = document.getElementById("barre-etat");
+    if (etat) etat.innerHTML = "<span>● " + L.titre + "</span><span>4e</span><span class=\"droite\">1–4 parties · ← → exos · P projection</span>";
     var contenu = document.getElementById("contenu");
     contenu.innerHTML = "";
     contenu.appendChild(el("h1", null, L.titre));
     if (L.objectif) contenu.appendChild(el("p", { class: "sous-titre" }, L.objectif));
 
     var parties = [
-      { cle: "cours", nom: "Cours", faire: sectionCours },
-      { cle: "quiz", nom: "Quiz", faire: sectionQuiz },
-      { cle: "exercices", nom: "Exercices", faire: sectionExercices }
+      { cle: "cours", nom: "Cours", fichier: "cours.md", faire: sectionCours },
+      { cle: "quiz", nom: "Quiz", fichier: "quiz.js", faire: sectionQuiz },
+      { cle: "exercices", nom: "Exercices", fichier: "exercices.md", faire: sectionExercices }
     ];
-    if (L.brevet) parties.push({ cle: "brevet", nom: "Type brevet", faire: sectionExercices });
+    if (L.brevet) parties.push({ cle: "brevet", nom: "Type brevet", fichier: "brevet.md", faire: sectionExercices });
     var nav = el("nav", { class: "onglets" });
     contenu.appendChild(nav);
     var sections = {};
@@ -235,7 +251,7 @@
       formules(sec);
       sections[p.cle] = sec;
       contenu.appendChild(sec);
-      nav.appendChild(el("button", { "data-cle": p.cle, onclick: function () { ouvrir(p.cle); } }, (i + 1) + ". " + p.nom));
+      nav.appendChild(el("button", { "data-cle": p.cle, onclick: function () { ouvrir(p.cle); } }, '<span class="num">0' + (i + 1) + '</span> ' + p.nom + ' <span class="ext">' + (p.fichier || "") + "</span>"));
     });
     function ouvrir(cle) {
       nav.querySelectorAll("button").forEach(function (b) { b.classList.toggle("actif", b.getAttribute("data-cle") === cle); });

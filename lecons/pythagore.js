@@ -15,7 +15,7 @@ function figurePythagore(board) {
   C.on("drag", function () { if (C.Y() < 0.5) C.moveTo([0, 0.5]); if (C.Y() > 5) C.moveTo([0, 5]); });
   var b = function () { return B.X(); }, c = function () { return C.Y(); };
 
-  board.create("polygon", [A, B, C], { fillColor: "#ffd166", fillOpacity: 0.5, borders: { strokeColor: "#1d2433", strokeWidth: 2 }, vertices: { visible: false } });
+  board.create("polygon", [A, B, C], { fillColor: "#ffb37a", fillOpacity: 0.45, borders: { strokeColor: "#1d2433", strokeWidth: 2 }, vertices: { visible: false } });
   board.create("angle", [B, A, C], { type: "square", radius: 0.5, withLabel: false, fillOpacity: 0.2 });
 
   var invisible = { visible: false, withLabel: false };
@@ -24,7 +24,7 @@ function figurePythagore(board) {
   }
   // Carré sur [AB] (en bas), sur [AC] (à gauche), sur [BC] (à l'extérieur)
   carre(A, B, board.create("point", [b, function () { return -b(); }], invisible), board.create("point", [0, function () { return -b(); }], invisible), "#c2410c");
-  carre(A, C, board.create("point", [function () { return -c(); }, c], invisible), board.create("point", [function () { return -c(); }, 0], invisible), "#1f7a4d");
+  carre(A, C, board.create("point", [function () { return -c(); }, c], invisible), board.create("point", [function () { return -c(); }, 0], invisible), "#6b7a99");
   carre(B, C, board.create("point", [function () { return c(); }, function () { return c() + b(); }], invisible),
               board.create("point", [function () { return b() + c(); }, function () { return b(); }], invisible), "#b5470b");
 

@@ -197,3 +197,16 @@ button.principal, nav.onglets button.actif, .diapo-points .puce.actif { color: v
 header.haut { border-bottom: 3px solid var(--accent); }
 header.haut .marque { color: var(--accent); }
 header.haut .titre-lecon { color: var(--texte); }
+
+/* ===== Palette sobre : une seule couleur (orange), le reste en gris ===== */
+:root:root {
+  --def: #ff7a1a; --prop: #ff7a1a; --ex: #9aa4ba; --rem: #9aa4ba;
+  --def-fond: #161d2e; --prop-fond: #161d2e; --ex-fond: #161d2e; --rem-fond: #161d2e;
+}
+.bloc { border: 1px solid var(--bord); border-left-width: 4px; }
+.bloc.exemple, .bloc.remarque, .bloc.methode { border-left-color: var(--bord); }
+.bloc.exemple .etiquette, .bloc.remarque .etiquette, .bloc.methode .etiquette { color: var(--texte); }
+.exercice .reponse, .exercice .reponse.indice { background: var(--fond); border: 1px solid var(--bord); }
+.figure { background: transparent; border-color: var(--bord); }
+.figure .jxgbox { background: #eef0f4; }
+.bloc.definition, .bloc.propriete { border-color: var(--bord); border-left-color: var(--accent); }

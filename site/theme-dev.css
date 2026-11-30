@@ -1,0 +1,127 @@
+/* =========================================================
+   Thème « dev » : ambiance éditeur de code, sombre, une seule
+   couleur d'accent (orange). Inspiré des règles du skill
+   frontend-design d'Anthropic : polices marquées, une couleur
+   dominante + un accent, fond avec de la profondeur, une seule
+   animation d'entrée.
+   ========================================================= */
+@font-face { font-family: "Geist"; src: url("../outils/polices/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../outils/polices/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* Mise en page : colonne centrale façon éditeur, barre d'état en bas */
+:root:root {
+  --fond: #0a0d13; --carte: #11151d; --carte-2: #161b25; --texte: #e6e9ef; --doux: #8b93a5; --bord: #222936;
+  --accent: #ff7a1a; --accent-clair: rgba(255, 122, 26, .12); --bandeau: #0d1118; --sur-accent: #0a0d13;
+  --def: #ff7a1a; --prop: #ff7a1a; --ex: #8b93a5; --rem: #8b93a5;
+  --def-fond: var(--carte); --prop-fond: var(--carte); --ex-fond: var(--carte); --rem-fond: var(--carte);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+body {
+  font-family: var(--sans); letter-spacing: -0.005em;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 122, 26, .08), transparent 60%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .045) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--fond);
+  padding-bottom: 34px;
+}
+h1, h2, h3 { letter-spacing: -0.02em; }
+h1 { font-weight: 800; font-size: 2.3rem; }
+
+/* En-tête : barre d'onglets d'éditeur */
+header.haut { background: rgba(13, 17, 24, .85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); }
+header.haut .marque, #retour { font-family: var(--mono); font-size: .85rem; color: var(--texte); font-weight: 500; }
+header.haut .marque .prompt, #retour { color: var(--accent); }
+header.haut .titre-lecon { font-family: var(--mono); font-size: .85rem; color: var(--doux); }
+header.haut .titre-lecon:not(:empty)::before { content: "/ "; color: var(--bord); }
+header.haut button { font-family: var(--mono); font-size: .75rem; text-transform: lowercase; background: transparent; color: var(--doux); border-color: var(--bord); }
+header.haut button:hover { color: var(--accent); border-color: var(--accent); }
+.eyebrow { font-family: var(--mono); color: var(--accent); font-size: .8rem; margin: 30px 0 -18px; }
+
+button, .bouton { border-radius: 6px; }
+button.principal { font-family: var(--mono); font-size: .8rem; }
+
+/* Onglets façon fichiers ouverts */
+nav.onglets { gap: 0; border-bottom: 1px solid var(--bord); margin: 22px 0 26px; }
+nav.onglets button { font-family: var(--sans); font-size: .95rem; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 16px; color: var(--doux); }
+nav.onglets button .num { font-family: var(--mono); font-size: .75rem; color: var(--bord); margin-right: 2px; }
+nav.onglets button .ext { font-family: var(--mono); font-size: .7rem; color: var(--doux); opacity: .55; margin-left: 4px; }
+nav.onglets button:hover { color: var(--texte); }
+nav.onglets button.actif { background: transparent; color: var(--texte); border-bottom-color: var(--accent); }
+nav.onglets button.actif .num { color: var(--accent); }
+
+/* Titres du cours avec le « ## » du Markdown */
+.cours h2 { border-bottom: none; font-weight: 700; margin-top: 38px; }
+.cours h2::before { content: "## "; font-family: var(--mono); color: var(--accent); font-weight: 500; }
+
+/* Encadrés : cartes sobres, étiquette en commentaire de code */
+.bloc { background: var(--carte); border: 1px solid var(--bord); border-left: 1px solid var(--bord); border-radius: 8px; position: relative; }
+.bloc.definition, .bloc.propriete { border-color: var(--bord); box-shadow: inset 3px 0 0 var(--accent); }
+.bloc .etiquette { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .02em; color: var(--doux) !important; }
+.bloc .etiquette::before { content: "// "; }
+.bloc.definition .etiquette, .bloc.propriete .etiquette { color: var(--accent) !important; }
+.a-completer { font-family: var(--mono); font-size: .85rem; }
+
+/* Figures : cadre type « preview » */
+.figure { background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; }
+.figure .jxgbox { background: #eceef2; border-radius: 4px; }
+.figure .legende { font-family: var(--mono); font-size: .75rem; }
+
+/* Accueil */
+#liste h2 { font-family: var(--mono); font-size: .8rem; font-weight: 500; text-transform: lowercase; color: var(--doux); margin: 30px 0 10px; }
+#liste h2::before { content: "./"; color: var(--accent); }
+.carte-lecon { background: var(--carte); border-radius: 8px; transition: border-color .15s, transform .15s; }
+a.carte-lecon:hover { transform: translateY(-2px); }
+.carte-lecon .theme { font-family: var(--mono); text-transform: none; letter-spacing: 0; }
+.carte-lecon .etat { font-family: var(--mono); }
+a.carte-lecon .etat { color: var(--accent); }
+a.carte-lecon .etat::after { content: " →"; }
+
+/* Quiz */
+.question, .exercice { background: var(--carte); border-radius: 10px; }
+.quiz-entete { font-family: var(--mono); font-size: .8rem; }
+.barre { height: 3px; }
+.choix button { border-radius: 8px; background: var(--carte-2); }
+.choix button:hover:not(:disabled) { border-color: var(--accent); }
+
+/* Diaporama des exercices */
+.diapo-points .puce { font-family: var(--mono); font-size: .78rem; background: transparent; }
+.diapo-points .puce.actif { color: var(--sur-accent); }
+.diaporama { background: var(--carte); border-radius: 10px; }
+.exercice.grand { background: transparent; }
+.exercice .surtitre { font-family: var(--mono); text-transform: none; letter-spacing: 0; color: var(--accent); }
+.exercice .surtitre::before { content: "// "; }
+.exercice .reponse, .exercice .reponse.indice { background: var(--fond); border: 1px solid var(--bord); border-radius: 8px; }
+.diapo-plein { font-family: var(--mono); font-size: .75rem; }
+
+/* Barre d'état en bas, comme dans un éditeur */
+.barre-etat {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 18px; align-items: center;
+  font-family: var(--mono); font-size: .7rem; color: var(--doux); background: var(--bandeau); border-top: 1px solid var(--bord);
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.barre-etat span:first-child { color: var(--accent); }
+.barre-etat .droite { margin-left: auto; }
+@media (max-width: 600px) { .barre-etat .droite { display: none; } h1 { font-size: 1.8rem; } }
+
+/* Une seule animation : apparition en cascade au chargement */
+@media (prefers-reduced-motion: no-preference) {
+  #contenu > *, #vue-accueil > * { animation: monte .45s ease-out both; }
+  #contenu > *:nth-child(2), #vue-accueil > *:nth-child(2) { animation-delay: .05s; }
+  #contenu > *:nth-child(3), #vue-accueil > *:nth-child(3) { animation-delay: .1s; }
+  #contenu > *:nth-child(n+4), #vue-accueil > *:nth-child(n+4) { animation-delay: .15s; }
+  @keyframes monte { from { opacity: .001; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Accueil : leçons prêtes en cartes, leçons à venir en liste discrète */
+#liste .grille { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+#liste a.carte-lecon { padding: 22px; border-color: var(--bord); box-shadow: inset 3px 0 0 var(--accent); }
+#liste a.carte-lecon .nom { font-size: 1.35rem; margin: 6px 0 10px; }
+.liste-a-venir { border: 1px solid var(--bord); border-radius: 8px; background: var(--carte); }
+.ligne-a-venir { display: flex; gap: 16px; padding: 12px 18px; border-top: 1px solid var(--bord); flex-wrap: wrap; align-items: baseline; }
+.ligne-a-venir:first-child { border-top: none; }
+.ligne-a-venir .theme { font-family: var(--mono); font-size: .75rem; color: var(--doux); width: 13em; flex-shrink: 0; }
+.ligne-a-venir .noms { display: flex; flex-wrap: wrap; gap: 6px 18px; min-width: 0; }
+.ligne-a-venir .nom { color: var(--doux); font-size: .95rem; }
+.ligne-a-venir .nom::before { content: "○ "; font-family: var(--mono); color: var(--bord); }
