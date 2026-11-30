@@ -150,21 +150,33 @@ html.projection .masque-projection { display: none; }
 .exercice ol.questions { margin: 8px 0 0 1.2em; padding: 0; }
 .exercice ol.questions li { margin: 4px 0; }
 
-/* ===== Exercices un par un ===== */
-.bandeau-exos { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 8px; }
-.bandeau-exos .puce { white-space: nowrap; border-radius: 999px; padding: 6px 14px; }
-.bandeau-exos .puce.actif { background: var(--accent); color: #fff; border-color: var(--accent); }
-.carrousel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
-.carrousel .fleche { position: sticky; top: 45vh; font-size: 1.4rem; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; }
-.carrousel .fleche:disabled { opacity: .3; cursor: default; }
-.exercice.grand { margin: 0; padding: 22px 26px; font-size: 1.12rem; }
-.exercice.grand h3 { font-size: 1.5rem; margin: 2px 0 12px; text-wrap: balance; }
+/* ===== Exercices : diaporama horizontal ===== */
+.diapo-points { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 4px; }
+.diapo-points .puce { white-space: nowrap; border-radius: 999px; padding: 6px 14px; }
+.diapo-points .puce.actif { background: var(--accent); color: var(--sur-accent, #fff); border-color: var(--accent); }
+.diaporama { position: relative; background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; overflow: hidden; }
+.diapo-piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.diapo-piste::-webkit-scrollbar { display: none; }
+.diapo { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; height: calc(100vh - 230px); min-height: 460px; overflow-y: auto; }
+.exercice.grand { margin: 0; border: none; border-radius: 0; background: transparent; padding: 24px 70px 36px; font-size: 1.2rem; }
+.exercice.grand h3 { font-size: 1.7rem; margin: 2px 0 12px; text-wrap: balance; }
 .exercice .surtitre { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); }
-.exercice.grand .figure .jxgbox { min-height: 300px; }
+.diapo-fleche { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; font-size: 1.4rem; width: 2.8rem; height: 2.8rem; padding: 0; border-radius: 50%; }
+.diapo-fleche.gauche { left: 12px; } .diapo-fleche.droite { right: 12px; }
+.diapo-fleche:disabled { opacity: .25; cursor: default; }
+.diapo-plein { position: absolute; top: 12px; right: 12px; z-index: 3; }
+.diaporama:fullscreen { border-radius: 0; border: none; }
+.diaporama:fullscreen .diapo { height: 100vh; }
+.diaporama:fullscreen .exercice.grand { font-size: 1.45rem; max-width: 1400px; margin: 0 auto; }
+@media (min-width: 900px) {
+  .corps-exo.avec-figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .corps-exo.avec-figure .figure { margin-top: 0; }
+  .corps-exo.avec-figure .figures-cote { grid-template-columns: 1fr; }
+}
 @media (max-width: 600px) {
-  .carrousel { grid-template-columns: minmax(0, 1fr); }
-  .carrousel .fleche { display: none; }
-  .exercice.grand { padding: 16px; }
+  .exercice.grand { padding: 16px 16px 60px; font-size: 1.05rem; }
+  .diapo-fleche { top: auto; bottom: 10px; transform: none; }
+  .diapo-plein { display: none; }
 }
 
 /* ===== Variante orange : bandeau du haut en couleur ===== */
@@ -176,7 +188,7 @@ header.haut button { background: transparent; color: #fff; border-color: rgba(25
 header.haut button:hover { border-color: #fff; }
 .cours h2 { border-bottom-color: var(--accent); }
 
-button.principal, nav.onglets button.actif, .bandeau-exos .puce.actif { color: var(--sur-accent); }
+button.principal, nav.onglets button.actif, .diapo-points .puce.actif { color: var(--sur-accent); }
 /* Variante B « Nuit » : bleu nuit, orange vif, bandeau sombre souligné d'orange */
 :root:root { --fond: #0e1320; --carte: #161d2e; --texte: #edf0f7; --doux: #9aa4ba; --bord: #2a3349;
   --accent: #ff7a1a; --accent-clair: #3a2412; --bandeau: #161d2e; --sur-accent: #0e1320;
